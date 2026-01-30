@@ -1,0 +1,514 @@
+// Import modern fonts
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+// Variables
+:root {
+  --navbar-height: 80px;
+  --navbar-bg: rgba(255, 255, 255, 0.8);
+  --navbar-bg-scrolled: rgba(255, 255, 255, 0.95);
+  --navbar-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  --navbar-shadow-scrolled: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --text-hover: #6366f1;
+  --border-radius: 12px;
+  --transition-speed: 0.3s;
+}
+
+// Global scroll behavior
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--navbar-height) + 20px);
+}
+
+// Navbar Container
+.app__navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: var(--navbar-height);
+  z-index: 1000;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--navbar-shadow);
+  transition: all var(--transition-speed) ease;
+
+  &.scrolled {
+    background: aliceblue;
+    box-shadow: var(--navbar-shadow-scrolled);
+    height: 70px;
+
+    .navbar-container {
+      padding: 0 2rem;
+    }
+
+    .app__navbar-logo img {
+      max-height: 32px;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    height: 70px;
+
+    &.scrolled {
+      height: 65px;
+    }
+  }
+}
+
+// Navbar Inner Container
+.navbar-container {
+  max-width: 1400px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  background: transparent;
+
+  @media screen and (max-width: 1024px) {
+    padding: 0 2rem;
+  }
+
+  @media screen and (max-width: 768px) {
+    padding: 0 1.5rem;
+  }
+}
+
+// Logo Section
+.app__navbar-logo {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  z-index: 1001;
+
+  a {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    text-decoration: none;
+  }
+
+  img {
+    max-height: 36px;
+    height: auto;
+    width: auto;
+    display: block;
+    object-fit: contain;
+    transition: all var(--transition-speed) ease;
+
+    @media screen and (max-width: 768px) {
+      max-height: 32px;
+    }
+  }
+}
+
+// Desktop Navigation Links
+.app__navbar-links {
+  display: flex;
+  list-style: none;
+  gap: 0.5rem;
+  align-items: center;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+
+  @media screen and (max-width: 900px) {
+    display: none;
+  }
+
+  li {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+
+    a {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.75rem 1.25rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: -0.01em;
+      border-radius: 10px;
+      transition: all var(--transition-speed) ease;
+      cursor: pointer;
+
+      &:hover {
+        color: var(--text-hover);
+        background: rgba(99, 102, 241, 0.08);
+      }
+
+      &.active {
+        color: var(--text-hover);
+        font-weight: 600;
+      }
+
+    }
+  }
+}
+
+// Desktop Social Icons & CTA
+.app__navbar-social {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  @media screen and (max-width: 900px) {
+    display: none;
+  }
+
+  .social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(99, 102, 241, 0.1);
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: all var(--transition-speed) ease;
+    cursor: pointer;
+
+    &:hover {
+      background: rgba(99, 102, 241, 0.1);
+      color: var(--text-hover);
+      border-color: rgba(99, 102, 241, 0.3);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+    }
+  }
+
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--primary-gradient);
+    color: white;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: -0.01em;
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+    transition: all var(--transition-speed) ease;
+    cursor: pointer;
+
+    &:hover {
+      box-shadow: 0 6px 24px rgba(99, 102, 241, 0.4);
+      transform: translateY(-2px);
+    }
+
+    span {
+      @media screen and (max-width: 1100px) {
+        display: none;
+      }
+    }
+  }
+}
+
+// Mobile Menu Button
+.app__navbar-menu {
+  display: none;
+  z-index: 1001;
+
+  @media screen and (max-width: 900px) {
+    display: flex;
+    align-items: center;
+  }
+
+  .menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+    transition: all var(--transition-speed) ease;
+
+    svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    &:hover {
+      box-shadow: 0 6px 24px rgba(99, 102, 241, 0.4);
+    }
+  }
+}
+
+// Mobile Drawer
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(400px, 85vw);
+  height: 100vh;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  box-shadow: -10px 0 50px rgba(0, 0, 0, 0.15);
+  z-index: 1002;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  overflow-y: auto;
+
+  @media screen and (max-width: 480px) {
+    width: 100vw;
+    padding: 1.5rem;
+  }
+
+  // Close Button
+  .close-button {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--text-primary);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+
+    svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    &:hover {
+      background: rgba(99, 102, 241, 0.2);
+      color: var(--text-hover);
+    }
+  }
+
+  // Mobile Logo
+  .mobile-logo {
+    margin-top: 1rem;
+    margin-bottom: 3rem;
+
+    img {
+      height: 40px;
+      width: auto;
+    }
+  }
+
+  // Mobile Navigation Links
+  .mobile-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+
+    li {
+      a {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 1.5rem;
+        background: rgba(255, 255, 255, 0.6);
+        border-radius: 14px;
+        text-decoration: none;
+        color: var(--text-primary);
+        font-size: 1.1rem;
+        font-weight: 600;
+        font-family: 'Space Grotesk', sans-serif;
+        letter-spacing: -0.01em;
+        transition: all var(--transition-speed) ease;
+        border: 2px solid transparent;
+
+        .link-number {
+          font-size: 0.85rem;
+          color: var(--text-secondary);
+          font-weight: 500;
+          min-width: 30px;
+        }
+
+        &:hover {
+          background: rgba(99, 102, 241, 0.08);
+          border-color: rgba(99, 102, 241, 0.2);
+          color: var(--text-hover);
+          padding-left: 2rem;
+        }
+
+        &.active {
+          background: var(--primary-gradient);
+          color: white;
+          border-color: transparent;
+          box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+
+          .link-number {
+            color: rgba(255, 255, 255, 0.8);
+          }
+        }
+      }
+    }
+  }
+
+  // Mobile Social Section
+  .mobile-social {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 2px solid rgba(99, 102, 241, 0.1);
+
+    .social-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 0.75rem;
+
+      .social-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.8);
+        border: 2px solid rgba(99, 102, 241, 0.1);
+        color: var(--text-primary);
+        text-decoration: none;
+        transition: all var(--transition-speed) ease;
+
+        &:hover {
+          background: var(--primary-gradient);
+          color: white;
+          border-color: transparent;
+          box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+        }
+      }
+    }
+  }
+
+  // Mobile CTA
+  .mobile-cta {
+    margin-top: 1.5rem;
+
+    .cta-button-mobile {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      width: 100%;
+      padding: 1.25rem;
+      background: var(--primary-gradient);
+      color: white;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 700;
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.01em;
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
+      transition: all var(--transition-speed) ease;
+
+      &:hover {
+        box-shadow: 0 12px 32px rgba(99, 102, 241, 0.4);
+      }
+    }
+  }
+}
+
+// Mobile Backdrop
+.navbar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+}
+
+// Dark Mode Support
+@media (prefers-color-scheme: dark) {
+  :root {
+    --navbar-bg: rgba(15, 23, 42, 0.8);
+    --navbar-bg-scrolled: rgba(15, 23, 42, 0.95);
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+  }
+
+  .app__navbar-links li a {
+    &:hover {
+      background: rgba(99, 102, 241, 0.15);
+    }
+  }
+
+  .app__navbar-social .social-icon {
+    background: rgba(30, 41, 59, 0.8);
+    border-color: rgba(99, 102, 241, 0.2);
+
+    &:hover {
+      background: rgba(99, 102, 241, 0.2);
+      border-color: rgba(99, 102, 241, 0.4);
+    }
+  }
+
+  .mobile-drawer {
+    background: color-mix;
+
+    .mobile-links li a {
+      background: rgba(30, 41, 59, 0.6);
+
+      &:hover {
+        background: rgba(99, 102, 241, 0.15);
+      }
+    }
+
+    .mobile-social .social-icons .social-icon {
+      background: rgba(30, 41, 59, 0.8);
+      border-color: rgba(99, 102, 241, 0.2);
+    }
+  }
+}
+
+// Smooth Animations
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
